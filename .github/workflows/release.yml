@@ -246,11 +246,11 @@ jobs:
         run: |
           pnpm build
           cd packages/$PACKAGE_PATH
-          echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" >> .npmrc
+          echo "//registry.npmjs.org" >> .npmrc
           pnpm publish --no-git-checks --access public --tag experimental
           echo "🎉 Experimental release published 📦️ on npm: https://npmjs.com/package/${{ github.event.inputs.name }}/v/${{ env.VERSION }}"
           echo "Install via: pnpm add ${{ github.event.inputs.name }}@${{ env.VERSION }}"
         env:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           PACKAGE_PATH: ${{ env.PACKAGE_PATH }}
-          VERSION: ${{ steps.determine-version.outputs.version }}
+          VERSION: "0.1.0-canary" 
